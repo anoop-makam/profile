@@ -9,6 +9,10 @@ export type NodeLayout = {
 
 const GOLDEN = Math.PI * (3 - Math.sqrt(5))
 
+export function constellationHeight(width: number, count: number): number {
+  return Math.max(900, Math.ceil((count * 14000) / Math.max(width, 320)))
+}
+
 export function layoutConstellation(
   items: Pick<Skill, 'id' | 'category' | 'weight'>[],
   width: number,
@@ -17,7 +21,6 @@ export function layoutConstellation(
 ): NodeLayout[] {
   const cx = width * 0.5
   const cy = height * 0.5
-  const ring = Math.min(width, height) * 0.34
   const groups = new Map<SkillCategory, Pick<Skill, 'id' | 'category' | 'weight'>[]>()
   for (const item of items) {
     const list = groups.get(item.category) ?? []
@@ -30,10 +33,10 @@ export function layoutConstellation(
   cats.forEach((category, catIndex) => {
     const members = groups.get(category) ?? []
     const angle = (catIndex / cats.length) * Math.PI * 2 - Math.PI / 2
-    const clusterX = cx + Math.cos(angle) * ring
-    const clusterY = cy + Math.sin(angle) * ring * 0.88
+    const clusterX = cx + Math.cos(angle) * width * 0.32
+    const clusterY = cy + Math.sin(angle) * height * 0.32
     const matching = filter === 'all' || filter === category
-    const spread = Math.min(110, 28 + members.length * 7)
+    const spread = Math.min(width * 0.22, 70 + members.length * 10)
 
     members.forEach((item, index) => {
       const t = (index + 0.5) / Math.max(members.length, 1)
@@ -51,12 +54,41 @@ export function layoutConstellation(
       const base = matching ? 16 + item.weight * 7 : 11
       layouts.push({
         id: item.id,
-        x: clamp(x, 28, width - 28),
-        y: clamp(y, 28, height - 28),
+        x: clamp(x, base + 24, width - base - 24),
+        y: clamp(y, base + 24, height - base - 24),
         r: base,
       })
     })
   })
+
+  // Keep clear space between circles, including circles in neighboring clusters.
+  for (let pass = 0; pass < 300; pass += 1) {
+    let overlap = 0
+    for (let i = 0; i < layouts.length; i += 1) {
+      const a = layouts[i]!
+      for (let j = i + 1; j < layouts.length; j += 1) {
+        const b = layouts[j]!
+        const dx = b.x - a.x
+        const dy = b.y - a.y
+        const distance = Math.hypot(dx, dy)
+        const minimum = a.r + b.r + 36
+        if (distance >= minimum) continue
+        const push = (minimum - distance) / 2
+        const ux = distance > 0 ? dx / distance : Math.cos(j * GOLDEN)
+        const uy = distance > 0 ? dy / distance : Math.sin(j * GOLDEN)
+        a.x -= ux * push
+        a.y -= uy * push
+        b.x += ux * push
+        b.y += uy * push
+        overlap = Math.max(overlap, minimum - distance)
+      }
+    }
+    for (const node of layouts) {
+      node.x = clamp(node.x, node.r + 24, width - node.r - 24)
+      node.y = clamp(node.y, node.r + 24, height - node.r - 24)
+    }
+    if (overlap < 0.1) break
+  }
 
   return layouts
 }

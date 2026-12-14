@@ -12,7 +12,7 @@ export function SkillFilters({
   onChange: (value: Filter) => void
 }) {
   return (
-    <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter skills by category">
+    <div className="flex flex-wrap gap-3" role="group" aria-label="Filter skills by category">
       {filters.map((item) => {
         const id = item.id as Filter
         const active = value === id
@@ -25,7 +25,7 @@ export function SkillFilters({
             aria-pressed={active}
             onClick={() => onChange(id)}
             className={cn(
-              'h-7 rounded-md px-2.5 font-mono text-[10px] tracking-[0.14em] uppercase',
+              'h-10 rounded-md px-4 font-mono text-xs tracking-[0.1em] uppercase',
               active && 'text-foreground',
             )}
           >

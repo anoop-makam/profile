@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { skills, type SkillCategory } from '@/data/skills'
-import { layoutConstellation, wrapLabel } from '@/lib/constellation'
+import { constellationHeight, layoutConstellation, wrapLabel } from '@/lib/constellation'
 import { useReducedMotion } from '@/hooks/useMediaQuery'
 import { cn } from '@/lib/utils'
 import type { Skill } from '@/types'
@@ -19,6 +19,7 @@ export function SkillConstellation({
   const [size, setSize] = useState({ width: 800, height: 640 })
   const [hovered, setHovered] = useState<string | null>(null)
   const reduce = useReducedMotion()
+  const fieldHeight = constellationHeight(size.width, skills.length)
 
   useEffect(() => {
     const node = fieldRef.current
@@ -37,8 +38,8 @@ export function SkillConstellation({
   }, [filter])
 
   const layouts = useMemo(
-    () => layoutConstellation(skills, size.width, size.height, filter),
-    [size.width, size.height, filter],
+    () => layoutConstellation(skills, size.width, fieldHeight, filter),
+    [size.width, fieldHeight, filter],
   )
 
   const byId = useMemo(() => new Map(layouts.map((node) => [node.id, node])), [layouts])
@@ -66,7 +67,8 @@ export function SkillConstellation({
   return (
       <div
         ref={fieldRef}
-        className="relative min-h-[32rem] w-full overflow-hidden border border-border bg-surface/70 lg:min-h-[calc(100svh-12rem)]"
+        className="relative w-full overflow-hidden border border-border bg-surface/70"
+        style={{ height: fieldHeight }}
       >
         <svg className="pointer-events-none absolute inset-0 size-full" aria-hidden="true">
           {edges.map((edge) => (
