@@ -4,7 +4,7 @@ import { profile } from '@/data/profile'
 export function SiteFooter() {
   return (
     <footer className="mt-auto border-t border-border">
-      <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 font-mono text-[10px] tracking-[0.18em] text-muted-foreground uppercase sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-10 font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
         <p>
           {profile.name}
         </p>

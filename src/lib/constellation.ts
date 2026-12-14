@@ -10,7 +10,7 @@ export type NodeLayout = {
 const GOLDEN = Math.PI * (3 - Math.sqrt(5))
 
 export function constellationHeight(width: number, count: number): number {
-  return Math.max(900, Math.ceil((count * 14000) / Math.max(width, 320)))
+  return Math.max(580, Math.ceil((count * 22000) / Math.max(width, 320)))
 }
 
 export function layoutConstellation(
@@ -33,8 +33,8 @@ export function layoutConstellation(
   cats.forEach((category, catIndex) => {
     const members = groups.get(category) ?? []
     const angle = (catIndex / cats.length) * Math.PI * 2 - Math.PI / 2
-    const clusterX = cx + Math.cos(angle) * width * 0.32
-    const clusterY = cy + Math.sin(angle) * height * 0.32
+    const clusterX = cats.length === 1 ? cx : cx + Math.cos(angle) * width * 0.32
+    const clusterY = cats.length === 1 ? cy : cy + Math.sin(angle) * height * 0.32
     const matching = filter === 'all' || filter === category
     const spread = Math.min(width * 0.22, 70 + members.length * 10)
 
@@ -51,7 +51,7 @@ export function layoutConstellation(
         x = x * 1.06 - cx * 0.06
         y = y * 1.06 - cy * 0.06
       }
-      const base = matching ? 16 + item.weight * 7 : 11
+      const base = matching ? 35 + item.weight * 7 : 11
       layouts.push({
         id: item.id,
         x: clamp(x, base + 24, width - base - 24),

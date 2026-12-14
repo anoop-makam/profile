@@ -13,11 +13,11 @@ const links = [
 
 export function SiteHeader({ onOpenCommand }: { onOpenCommand: () => void }) {
   return (
-    <header className="sticky top-0 z-30 border-b border-border/80 bg-background/75 backdrop-blur-md">
-      <div className="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 sm:h-16 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-30 border-b border-border/60 bg-background/70 backdrop-blur-2xl">
+      <div className="mx-auto flex h-20 max-w-7xl items-center gap-3 px-4 sm:h-22 sm:px-6 lg:px-8">
         <NavLink
           to="/"
-          className="font-mono text-[11px] tracking-[0.28em] text-foreground uppercase"
+          className="flex size-10 items-center justify-center rounded-xl border border-primary/25 bg-primary/5 font-mono text-sm tracking-tight text-primary"
         >
           AM
         </NavLink>
@@ -29,8 +29,8 @@ export function SiteHeader({ onOpenCommand }: { onOpenCommand: () => void }) {
               end={link.to === '/'}
               className={({ isActive }) =>
                 cn(
-                  'px-2 py-1 font-mono text-[10px] tracking-[0.18em] uppercase transition-colors sm:px-3',
-                  isActive ? 'text-foreground' : 'text-muted-foreground hover:text-foreground',
+                  'rounded-full px-3 py-2 text-xs transition-colors sm:px-5 sm:text-sm',
+                  isActive ? 'bg-foreground/8 text-foreground' : 'text-muted-foreground hover:text-foreground',
                 )
               }
             >

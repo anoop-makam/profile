@@ -42,7 +42,7 @@ export function AppShell() {
   }, [navigate, palette])
 
   return (
-    <div className="relative flex min-h-svh flex-col">
+    <div className="relative flex min-h-svh flex-col overflow-x-clip">
       <AmbientBackground />
       <CursorGlow />
       <a href="#content" className="skip-link">

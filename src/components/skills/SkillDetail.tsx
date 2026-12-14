@@ -3,7 +3,6 @@ import { X } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 import { categories, getSkill } from '@/data/skills'
-import { cn } from '@/lib/utils'
 import type { Skill } from '@/types'
 
 export function SkillDetail({
@@ -37,10 +36,7 @@ export function SkillDetail({
       role={embedded ? 'region' : 'dialog'}
       aria-modal={embedded ? undefined : true}
       aria-labelledby={titleId}
-      className={cn(
-        'flex h-full flex-col bg-surface/95 p-5 sm:p-6',
-        embedded ? 'border-0' : 'border-l border-border',
-      )}
+      className="flex h-full flex-col border-0 bg-surface/95 p-5 sm:p-6"
     >
       <div className="flex items-start justify-between gap-3">
         <div>
@@ -63,7 +59,7 @@ export function SkillDetail({
             <ul className="mt-3 space-y-4">
               {skill.contexts.map((context) => (
                 <li key={`${context.organization}-${context.description}`}>
-                  <p className="text-[15px] leading-relaxed text-muted-foreground">{context.description}</p>
+                  <p className="text-base leading-7 text-muted-foreground">{context.description}</p>
                 </li>
               ))}
             </ul>
@@ -77,7 +73,7 @@ export function SkillDetail({
                   <li key={item.id}>
                     <Link
                       to={`/?skill=${item.id}`}
-                      className="inline-flex rounded-md border border-border bg-raised px-2.5 py-1 font-mono text-[11px] tracking-wide text-foreground"
+                      className="inline-flex rounded-md border border-border bg-raised px-2.5 py-1 font-mono text-xs tracking-wide text-foreground"
                     >
                       {item.name}
                     </Link>
@@ -93,7 +89,7 @@ export function SkillDetail({
               {skill.contexts.map((context) => (
                 <li key={`${context.organization}-meta`} className="text-sm">
                   <p className="text-foreground">{context.organization}</p>
-                  <p className="font-mono text-[11px] tracking-wide text-muted-foreground uppercase">
+                  <p className="font-mono text-xs tracking-wide text-muted-foreground uppercase">
                     {[context.role, context.year].filter(Boolean).join(' · ')}
                   </p>
                 </li>

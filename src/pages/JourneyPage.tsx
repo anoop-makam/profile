@@ -43,7 +43,7 @@ export function JourneyPage() {
   const progress = journey.length <= 1 ? 1 : activeIndex / (journey.length - 1)
 
   return (
-    <div className="mx-auto flex w-full max-w-6xl gap-10 px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+    <div className="mx-auto flex w-full max-w-7xl gap-14 px-5 py-14 sm:px-8 lg:px-12 lg:py-20">
       <nav
         className="sticky top-24 hidden h-fit w-40 shrink-0 flex-col gap-1 lg:flex"
         aria-label="Journey index"
@@ -56,7 +56,7 @@ export function JourneyPage() {
               itemRefs.current[event.id]?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' })
             }}
             className={cn(
-              'rounded-md px-2 py-1.5 text-left font-mono text-[10px] tracking-[0.16em] uppercase transition-colors',
+              'rounded-md px-2 py-1.5 text-left font-mono text-xs tracking-[0.16em] uppercase transition-colors',
               active === event.id ? 'text-foreground' : 'text-faint hover:text-muted-foreground',
             )}
           >
@@ -66,8 +66,8 @@ export function JourneyPage() {
       </nav>
 
       <div className="min-w-0 flex-1">
-        <p className="mono-kicker">The path</p>
-        <h1 className="mt-3 max-w-xl text-4xl tracking-tight sm:text-5xl">
+        <p className="eyebrow">Experience in motion</p>
+        <h1 className="mt-5 max-w-2xl text-5xl leading-[1.05] tracking-tight sm:text-6xl">
           No overnight story.
           <span className="mt-2 block text-muted-foreground">Just one thing leading to another.</span>
         </h1>
@@ -87,20 +87,24 @@ export function JourneyPage() {
               const tech = event.skills.map((id) => getSkill(id)).filter(Boolean)
               const isActive = event.id === active
               return (
-                <li
+                <motion.li
+                  initial={reduce ? false : { opacity: 0, y: 32 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: reduce ? 0 : 0.65 }}
                   key={event.id}
                   id={`journey-${event.id}`}
                   ref={(node) => {
                     itemRefs.current[event.id] = node
                   }}
                   className={cn(
-                    'relative grid gap-4 pl-10 transition-opacity duration-300 sm:pl-14 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12',
-                    isActive ? 'opacity-100' : 'opacity-55',
+                    'relative grid gap-6 rounded-2xl border bg-surface/60 p-6 pl-12 transition-colors duration-500 sm:p-8 sm:pl-16 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-10',
+                    isActive ? 'border-primary/25' : 'border-border',
                   )}
                 >
                   <span
                     className={cn(
-                      'absolute top-1.5 left-0 size-6 rounded-full border bg-background sm:size-8',
+                      'absolute top-8 left-0 size-6 rounded-full border bg-background sm:size-8',
                       isActive ? 'border-primary' : 'border-border',
                     )}
                     aria-hidden="true"
@@ -118,7 +122,7 @@ export function JourneyPage() {
                     <p className="mt-4 text-lg text-foreground">{event.headline}</p>
                   </div>
                   <div>
-                    <p className="text-[15px] leading-relaxed text-muted-foreground">{event.description}</p>
+                    <p className="text-base leading-7 text-muted-foreground">{event.description}</p>
                     {tech.length > 0 ? (
                       <div className="mt-5">
                         <p className="mono-kicker">Tech acquired</p>
@@ -128,7 +132,7 @@ export function JourneyPage() {
                               <li key={skill.id}>
                                 <Link
                                   to={`/?skill=${skill.id}`}
-                                  className="inline-flex rounded-md border border-border bg-raised px-2.5 py-1 font-mono text-[11px] tracking-wide text-foreground hover:border-primary/40"
+                                  className="inline-flex rounded-md border border-border bg-raised px-2.5 py-1 font-mono text-xs tracking-wide text-foreground hover:border-primary/40"
                                 >
                                   {skill.name}
                                 </Link>
@@ -139,7 +143,7 @@ export function JourneyPage() {
                       </div>
                     ) : null}
                   </div>
-                </li>
+                </motion.li>
               )
             })}
           </ol>

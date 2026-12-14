@@ -33,7 +33,7 @@ export function SkillMobileList({
   const selected = skills.find((skill) => skill.id === selectedId) ?? null
 
   return (
-    <div className="space-y-2">
+    <div className="space-y-4">
       {grouped.length === 0 ? (
         <p className="border border-border bg-surface px-4 py-8 text-sm text-muted-foreground">
           Nothing in this category yet.
@@ -42,11 +42,11 @@ export function SkillMobileList({
         grouped.map((group) => {
           const expanded = filter !== 'all' || openId === group.id
           return (
-            <section key={group.id} className="overflow-hidden rounded-lg border border-border bg-surface">
+            <section key={group.id} className="overflow-hidden rounded-2xl border border-border bg-surface">
               <h2>
                 <button
                   type="button"
-                  className="flex w-full items-center justify-between px-4 py-3 font-mono text-[11px] tracking-[0.16em] uppercase"
+                  className="flex w-full items-center justify-between px-5 py-5 font-mono text-xs tracking-[0.16em] uppercase"
                   aria-expanded={expanded}
                   onClick={() => setOpenId(openId === group.id ? null : group.id)}
                 >
@@ -76,7 +76,7 @@ export function SkillMobileList({
         })
       )}
       {selected ? (
-        <div className="overflow-hidden rounded-lg border border-border bg-surface">
+        <div className="overflow-hidden rounded-2xl border border-border bg-surface">
           <SkillDetail skill={selected} onClose={onClose} embedded />
         </div>
       ) : null}
@@ -99,7 +99,7 @@ function SkillRow({
       aria-pressed={selected}
       onClick={() => onSelect(skill.id)}
       className={cn(
-        'flex w-full items-center justify-between gap-3 px-4 py-3 text-left text-sm',
+        'flex w-full items-center justify-between gap-3 px-5 py-5 text-left text-sm',
         selected ? 'bg-raised text-foreground' : 'text-muted-foreground hover:text-foreground',
       )}
     >
