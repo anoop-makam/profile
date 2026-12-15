@@ -8,12 +8,18 @@ An interactive engineering atlas. Three routes:
 
 ## Run locally
 
+Use Node 24 (pinned in `.nvmrc`). With nvm:
+
 ```bash
-npm install
+nvm install
+nvm use
+npm ci
 npm run dev
 ```
 
-The app listens on [http://127.0.0.1:43180](http://127.0.0.1:43180).
+The app listens on [http://127.0.0.1:43180/profile/](http://127.0.0.1:43180/profile/).
+
+Run `nvm use` when opening a new terminal in this project.
 
 ```bash
 npm run build
