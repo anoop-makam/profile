@@ -8,6 +8,8 @@ export const categories = [
   { id: 'observability', label: 'Observability' },
   { id: 'frontend', label: 'Frontend' },
   { id: 'ai', label: 'AI' },
+  { id: 'ai-tools', label: 'AI tools' },
+  { id: 'mcp', label: 'MCPs' },
   { id: 'tools', label: 'Tools' },
   { id: 'methods', label: 'Methods' },
 ] as const

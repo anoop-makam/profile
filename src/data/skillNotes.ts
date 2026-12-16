@@ -1,6 +1,6 @@
 // Resume-backed outcomes that extend the corresponding skill descriptions.
 export const skillNotes: Partial<Record<string, string>> = {
-  microservices: 'The CRM work contributed to 20% revenue growth across digital platforms serving 100K weekly users.',
+  microservices: 'The CRM work contributed to 20% revenue growth across digital platforms serving 1M+ users.',
   otel: 'The shared library reduced team observability setup effort by 90%.',
   otlp: 'Direct ingestion reduced associated infrastructure costs by 80%; broader removal of telemetry sidecars remains a potential opportunity.',
   gha: 'The reusable delivery automation cut manual deployment-update time by 90%.',

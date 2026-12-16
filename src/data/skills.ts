@@ -464,7 +464,7 @@ export const skills: Skill[] = [
           'Automated organization-wide container delivery with reusable GitHub Actions that publish images to Azure Container Registry and update GitOps image tags for Argo CD.',
       },
     ],
-    relatedSkills: ['acr', 'argocd', 'gitops', 'cicd', 'docker'],
+    relatedSkills: ['acr', 'argocd', 'gitops', 'cicd', 'docker', 'github-mcp'],
   },
   {
     id: 'azdo',
@@ -538,7 +538,7 @@ export const skills: Skill[] = [
           'Instrumented critical workflows and built metric monitors, SLO alerts, and dashboards to improve application reliability and performance.',
       },
     ],
-    relatedSkills: ['otel', 'otlp', 'synthetics', 'slo', 'incidentagent'],
+    relatedSkills: ['otel', 'otlp', 'synthetics', 'slo', 'incidentagent', 'datadog-mcp'],
   },
   {
     id: 'otel',
@@ -963,7 +963,7 @@ export const skills: Skill[] = [
         description: 'Jira to track GM work: stories, incidents, and the on-call follow-up.',
       },
     ],
-    relatedSkills: ['agile', 'scrum'],
+    relatedSkills: ['agile', 'scrum', 'atlassian-mcp'],
   },
   {
     id: 'playwright',
@@ -978,7 +978,7 @@ export const skills: Skill[] = [
           'Built reusable Playwright browser and API synthetic monitoring across multiple environments, with incident paging, detailed logs, and BrowserStack video replays.',
       },
     ],
-    relatedSkills: ['synthetics', 'browserstack', 'rest', 'datadog', 'selenium'],
+    relatedSkills: ['synthetics', 'browserstack', 'rest', 'datadog', 'selenium', 'playwright-mcp'],
   },
   {
     id: 'agile',
@@ -1210,7 +1210,7 @@ export const skills: Skill[] = [
           'Integrated BrowserStack video replays into Playwright synthetic monitoring so incident investigations include browser execution evidence alongside detailed logs.',
       },
     ],
-    relatedSkills: ['playwright', 'synthetics', 'oncall'],
+    relatedSkills: ['playwright', 'synthetics', 'oncall', 'browserstack-mcp'],
   },
   {
     id: 'rag',
@@ -1264,10 +1264,192 @@ export const skills: Skill[] = [
         organization: 'General Motors',
         year: '2022 — Present',
         description:
-          'Led a winning internal AI hackathon team to build a reusable incident-triage agent that integrated operational telemetry and engineering knowledge.',
+          'Led a winning internal AI hackathon team to build a reusable incident-triage agent that integrated operational telemetry and engineering knowledge. Evaluated answer quality and refined agent skills to steer responses.',
       },
     ],
-    relatedSkills: ['otel', 'datadog', 'oncall', 'synthetics'],
+    relatedSkills: ['otel', 'datadog', 'oncall', 'synthetics', 'agents'],
+  },
+  {
+    id: 'claude',
+    name: 'Claude',
+    category: 'ai-tools',
+    weight: 1.15,
+    contexts: [
+      {
+        organization: 'AI-assisted engineering',
+        description:
+          'Use Claude in daily AI-assisted workflows, directing agents and subagents with task-specific skills and instructions while considering token usage.',
+      },
+    ],
+    relatedSkills: ['agents', 'mcp', 'copilot', 'codex'],
+  },
+  {
+    id: 'codex',
+    name: 'Codex',
+    category: 'ai-tools',
+    weight: 1.1,
+    contexts: [
+      {
+        organization: 'AI-assisted engineering',
+        description:
+          'Use Codex as part of my AI coding toolkit, providing task-specific instructions and selecting tools and permissions appropriate to the work.',
+      },
+    ],
+    relatedSkills: ['agents', 'mcp', 'claude', 'cursor'],
+  },
+  {
+    id: 'glean',
+    name: 'Glean',
+    category: 'ai-tools',
+    weight: 1.0,
+    contexts: [
+      {
+        organization: 'AI-assisted engineering',
+        description:
+          'Use Glean as part of my AI toolkit alongside coding assistants and MCP-enabled engineering workflows.',
+      },
+    ],
+    relatedSkills: ['glean-mcp', 'agents', 'mcp'],
+  },
+  {
+    id: 'copilot',
+    name: 'GitHub Copilot',
+    category: 'ai-tools',
+    weight: 1.15,
+    contexts: [
+      {
+        organization: 'AI-assisted engineering',
+        description:
+          'Use GitHub Copilot daily as part of my coding workflow, steering tasks with instructions and considering token usage when working with AI tools.',
+      },
+    ],
+    relatedSkills: ['agents', 'claude', 'cursor', 'github-mcp'],
+  },
+  {
+    id: 'cursor',
+    name: 'Cursor',
+    category: 'ai-tools',
+    weight: 1.05,
+    contexts: [
+      {
+        organization: 'AI-assisted engineering',
+        description:
+          'Use Cursor as part of my AI-assisted development toolkit, with task-specific instructions and appropriately scoped tool access.',
+      },
+    ],
+    relatedSkills: ['agents', 'mcp', 'codex', 'copilot'],
+  },
+  {
+    id: 'agents',
+    name: 'Agent Workflows',
+    category: 'methods',
+    weight: 1.15,
+    contexts: [
+      {
+        organization: 'AI-assisted engineering',
+        description:
+          'Coordinate agents and subagents with task-specific skills and instructions to carry out engineering tasks. Consider token usage and give MCP tools permissions appropriate to each task.',
+      },
+    ],
+    relatedSkills: ['claude', 'codex', 'copilot', 'cursor', 'mcp', 'incidentagent'],
+  },
+  {
+    id: 'mcp',
+    name: 'MCP',
+    category: 'mcp',
+    weight: 1.2,
+    contexts: [
+      {
+        organization: 'AI-assisted engineering',
+        description:
+          'Use Model Context Protocol integrations to connect agents to Datadog, Atlassian, Glean, Playwright, BrowserStack, and GitHub. Select the right tools for each task and scope access with appropriate permissions.',
+      },
+    ],
+    relatedSkills: ['datadog-mcp', 'atlassian-mcp', 'glean-mcp', 'playwright-mcp', 'browserstack-mcp', 'github-mcp', 'agents'],
+  },
+  {
+    id: 'datadog-mcp',
+    name: 'Datadog MCP',
+    category: 'mcp',
+    weight: 1.1,
+    contexts: [
+      {
+        organization: 'MCP workflows',
+        description:
+          'Use Datadog MCP tools to bring observability context into AI-assisted engineering workflows, selecting tools and permissions appropriate to the task.',
+      },
+    ],
+    relatedSkills: ['datadog', 'otel', 'mcp', 'incidentagent'],
+  },
+  {
+    id: 'atlassian-mcp',
+    name: 'Atlassian MCP',
+    category: 'mcp',
+    weight: 1.0,
+    contexts: [
+      {
+        organization: 'MCP workflows',
+        description:
+          'Use Atlassian MCP tools to access engineering context within agent workflows, with tool permissions scoped to the task.',
+      },
+    ],
+    relatedSkills: ['mcp', 'agents', 'jira'],
+  },
+  {
+    id: 'glean-mcp',
+    name: 'Glean MCP',
+    category: 'mcp',
+    weight: 1.0,
+    contexts: [
+      {
+        organization: 'MCP workflows',
+        description:
+          'Use Glean through MCP as part of AI-assisted workflows, choosing relevant tools and appropriate access for each task.',
+      },
+    ],
+    relatedSkills: ['glean', 'mcp', 'agents'],
+  },
+  {
+    id: 'playwright-mcp',
+    name: 'Playwright MCP',
+    category: 'mcp',
+    weight: 1.05,
+    contexts: [
+      {
+        organization: 'MCP workflows',
+        description:
+          'Use Playwright MCP tools for browser-related tasks in agent workflows, with access and permissions matched to the task.',
+      },
+    ],
+    relatedSkills: ['playwright', 'mcp', 'agents', 'browserstack-mcp'],
+  },
+  {
+    id: 'browserstack-mcp',
+    name: 'BrowserStack MCP',
+    category: 'mcp',
+    weight: 1.05,
+    contexts: [
+      {
+        organization: 'MCP workflows',
+        description:
+          'Use BrowserStack MCP tools within AI-assisted browser and testing workflows, selecting relevant tools with appropriately scoped permissions.',
+      },
+    ],
+    relatedSkills: ['browserstack', 'playwright-mcp', 'mcp', 'agents'],
+  },
+  {
+    id: 'github-mcp',
+    name: 'GitHub MCP',
+    category: 'mcp',
+    weight: 1.05,
+    contexts: [
+      {
+        organization: 'MCP workflows',
+        description:
+          'Use GitHub MCP tools to connect agent workflows with repository context, selecting the tools and permissions needed for the task.',
+      },
+    ],
+    relatedSkills: ['git', 'gha', 'copilot', 'mcp', 'agents'],
   },
 ]
 
