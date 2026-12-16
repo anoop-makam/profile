@@ -1,5 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
-import { AnimatePresence } from 'framer-motion'
+import { useCallback, useEffect, useLayoutEffect, useState } from 'react'
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { CommandPalette } from '@/components/command/CommandPalette'
 import { AmbientBackground } from '@/components/effects/AmbientBackground'
@@ -19,6 +18,10 @@ export function AppShell() {
   const navigate = useNavigate()
   const [palette, setPalette] = useState(false)
   const closePalette = useCallback(() => setPalette(false), [])
+
+  useLayoutEffect(() => {
+    if (!location.hash) window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+  }, [location.pathname, location.hash])
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
@@ -50,11 +53,9 @@ export function AppShell() {
       </a>
       <SiteHeader onOpenCommand={() => setPalette(true)} />
       <main id="content" className="relative z-10 flex-1">
-        <AnimatePresence mode="wait">
-          <PageTransition key={location.pathname}>
-            <Outlet />
-          </PageTransition>
-        </AnimatePresence>
+        <PageTransition key={location.pathname}>
+          <Outlet />
+        </PageTransition>
       </main>
       <SiteFooter />
       <CommandPalette open={palette} onClose={closePalette} />
