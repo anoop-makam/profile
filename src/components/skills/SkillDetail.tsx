@@ -3,6 +3,7 @@ import { X } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 import { categories, getSkill } from '@/data/skills'
+import { describeSkill } from '@/lib/skillDescriptions'
 import type { Skill } from '@/types'
 
 export function SkillDetail({
@@ -57,9 +58,9 @@ export function SkillDetail({
           <section>
             <h3 className="mono-kicker">How I used it</h3>
             <ul className="mt-3 space-y-4">
-              {skill.contexts.map((context) => (
+              {skill.contexts.map((context, index) => (
                 <li key={`${context.organization}-${context.description}`}>
-                  <p className="text-base leading-7 text-muted-foreground">{context.description}</p>
+                  <p className="text-base leading-7 text-muted-foreground">{describeSkill(skill, index)}</p>
                 </li>
               ))}
             </ul>

@@ -98,7 +98,7 @@ function clamp(value: number, min: number, max: number) {
 }
 
 export function wrapLabel(name: string): string[] {
-  if (name.includes(' ')) return name.split(/\s+/u)
+  if (/[\s-]/u.test(name)) return name.split(/[\s-]+/u)
   const camel = name
     .replaceAll(/([a-z])([A-Z])/gu, '$1 $2')
     .replaceAll(/([A-Za-z])(\d)/gu, '$1 $2')

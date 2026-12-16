@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { skills, type SkillCategory } from '@/data/skills'
 import { constellationHeight, layoutConstellation, wrapLabel } from '@/lib/constellation'
 import { useReducedMotion } from '@/hooks/useMediaQuery'
+import { describeSkill } from '@/lib/skillDescriptions'
 import { cn } from '@/lib/utils'
 import type { Skill } from '@/types'
 
@@ -153,7 +154,7 @@ function SkillNode({
     <motion.button
       type="button"
       aria-pressed={selected}
-      aria-label={`${skill.name}. ${skill.contexts[0]?.description ?? ''}`}
+      aria-label={`${skill.name}. ${describeSkill(skill)}`}
       className={cn(
         'skill-orb absolute top-0 left-0 flex items-center justify-center rounded-full border bg-surface font-mono text-[11px] leading-[1.4] text-foreground',
         highlighted ? 'border-primary/60' : 'border-foreground/15',

@@ -44,7 +44,8 @@ export const skills: Skill[] = [
       {
         organization: 'General Motors',
         year: '2022 — Present',
-        description: 'Secrets and keys in Azure Key Vault instead of config files and hope.',
+        description:
+          'Managed application secrets and keys with Azure Key Vault as part of the Azure service stack.',
       },
     ],
     relatedSkills: ['entra', 'terraform', 'appconfig'],
@@ -73,10 +74,10 @@ export const skills: Skill[] = [
         organization: 'General Motors',
         year: '2022 — Present',
         description:
-          'Containerized services on Azure Kubernetes Service, deployed through ACR, as part of moving off OCF.',
+          'Worked with containerized services on Azure Kubernetes Service and introduced controlled releases using Kubernetes and Argo Rollouts.',
       },
     ],
-    relatedSkills: ['docker', 'terraform', 'cicd', 'azdo', 'microservices'],
+    relatedSkills: ['kubernetes', 'argorollouts', 'acr', 'docker', 'terraform', 'microservices'],
   },
   {
     id: 'servicebus',
@@ -130,7 +131,7 @@ export const skills: Skill[] = [
       {
         organization: 'Certification',
         description:
-          'Azure Fundamentals. Cloud models, deployment modes, and how the pieces are supposed to fit.',
+          'Microsoft Certified: Azure Fundamentals (AZ-900), covering foundational Azure cloud concepts and services.',
       },
     ],
     relatedSkills: ['terraform', 'aks', 'appservice'],
@@ -145,7 +146,8 @@ export const skills: Skill[] = [
         organization: 'General Motors',
         role: 'Software engineer',
         year: '2022 — Present',
-        description: 'The language under the .NET APIs and services.',
+        description:
+          'Developed C# APIs and services as part of the .NET backend for enterprise applications at General Motors.',
       },
       {
         organization: 'Hawaiian Airlines',
@@ -158,7 +160,7 @@ export const skills: Skill[] = [
   },
   {
     id: 'dotnet',
-    name: '.NET 8',
+    name: '.NET',
     category: 'languages',
     weight: 1.3,
     contexts: [
@@ -166,21 +168,22 @@ export const skills: Skill[] = [
         organization: 'General Motors',
         year: '2022 — Present',
         description:
-          'Refactored a legacy .NET API: outdated patterns out, modular services in, faster responses.',
+          'Refactored a legacy .NET API into modular services, with shared observability across application workflows.',
       },
     ],
     relatedSkills: ['csharp', 'aspnet', 'dapper', 'xunit', 'otel'],
   },
   {
     id: 'aspnet',
-    name: 'ASP.NET',
+    name: 'ASP.NET Core',
     category: 'backend',
     weight: 1.15,
     contexts: [
       {
         organization: 'General Motors',
         year: '2022 — Present',
-        description: 'ASP.NET Core for the HTTP surface of those backend APIs.',
+        description:
+          'Built ASP.NET Core APIs as part of the backend for enterprise applications and distributed services.',
       },
     ],
     relatedSkills: ['dotnet', 'rest', 'csharp'],
@@ -207,7 +210,8 @@ export const skills: Skill[] = [
     contexts: [
       {
         organization: 'General Motors',
-        description: 'JavaScript where TypeScript is not already doing the job.',
+        description:
+          'JavaScript is part of my frontend toolkit alongside TypeScript and Angular.',
       },
     ],
     relatedSkills: ['ts', 'html', 'css'],
@@ -236,7 +240,7 @@ export const skills: Skill[] = [
       {
         organization: 'Languages',
         description:
-          'Java in the language set — used alongside C# and TypeScript, not the daily GM runtime.',
+          'Java is part of my programming language toolkit alongside C#, Python, TypeScript, and SQL.',
       },
     ],
     relatedSkills: ['csharp', 'ts'],
@@ -280,10 +284,10 @@ export const skills: Skill[] = [
         organization: 'General Motors',
         year: '2022 — Present',
         description:
-          'Architected microservices for customer and dealer-facing apps — security, availability, scale.',
+          'Architected and developed microservices for a custom CRM ecosystem, enabling business administrators to configure campaigns, delivery platforms, and personalized customer-facing content.',
       },
     ],
-    relatedSkills: ['rest', 'aks', 'servicebus', 'otel', 'datadog'],
+    relatedSkills: ['rest', 'eventdriven', 'servicebus', 'aks', 'otel', 'datadog'],
   },
   {
     id: 'rest',
@@ -295,7 +299,7 @@ export const skills: Skill[] = [
         organization: 'General Motors',
         year: '2022 — Present',
         description:
-          'Reusable REST APIs across Delivery Platforms, Campaigns, and Coupons so teams stop cloning the same endpoints.',
+          'Developed reusable REST APIs for the services behind campaigns, delivery platforms, and customer-facing content.',
       },
     ],
     relatedSkills: ['microservices', 'aspnet', 'postman'],
@@ -309,7 +313,8 @@ export const skills: Skill[] = [
       {
         organization: 'General Motors',
         year: '2022 — Present',
-        description: 'OAuth 2.0 on the identity path for those apps.',
+        description:
+          'Worked with OAuth 2.0 as part of application authorization and API security.',
       },
     ],
     relatedSkills: ['oidc', 'pkce', 'msal', 'entra', 'tokens'],
@@ -323,7 +328,8 @@ export const skills: Skill[] = [
       {
         organization: 'General Motors',
         year: '2022 — Present',
-        description: 'OpenID Connect on top of OAuth for sign-in.',
+        description:
+          'Used OpenID Connect for application sign-in alongside OAuth 2.0.',
       },
     ],
     relatedSkills: ['oauth', 'entra', 'msal'],
@@ -338,7 +344,7 @@ export const skills: Skill[] = [
         organization: 'General Motors',
         year: '2022 — Present',
         description:
-          'PKCE on public clients so the auth code flow is not a gift to whoever sniffs the redirect.',
+          'Used PKCE with authorization code flows for public clients.',
       },
     ],
     relatedSkills: ['oauth', 'oidc', 'msal'],
@@ -352,7 +358,8 @@ export const skills: Skill[] = [
       {
         organization: 'General Motors',
         year: '2022 — Present',
-        description: 'MSAL for acquiring and caching Microsoft identity tokens.',
+        description:
+          'Used MSAL for Microsoft identity integration and token acquisition.',
       },
     ],
     relatedSkills: ['entra', 'oauth', 'tokens'],
@@ -380,7 +387,8 @@ export const skills: Skill[] = [
       {
         organization: 'General Motors',
         year: '2022 — Present',
-        description: 'Postgres as the GM data store behind those services.',
+        description:
+          'Worked with PostgreSQL as part of the data layer for enterprise applications and distributed services.',
       },
     ],
     relatedSkills: ['sql', 'dapper', 'redis', 'dbeaver'],
@@ -407,7 +415,8 @@ export const skills: Skill[] = [
     contexts: [
       {
         organization: 'General Motors',
-        description: 'MySQL where the system already lives on it.',
+        description:
+          'MySQL is part of my relational database toolkit alongside PostgreSQL and SQL.',
       },
     ],
     relatedSkills: ['sql', 'dbeaver'],
@@ -421,7 +430,8 @@ export const skills: Skill[] = [
       {
         organization: 'General Motors',
         year: '2022 — Present',
-        description: 'Dapper for SQL access from .NET without dragging a full ORM into every query.',
+        description:
+          'Used Dapper for SQL data access from .NET services.',
       },
     ],
     relatedSkills: ['sql', 'postgres', 'csharp', 'dotnet'],
@@ -443,16 +453,18 @@ export const skills: Skill[] = [
   },
   {
     id: 'gha',
-    name: 'Actions',
+    name: 'GitHub Actions',
     category: 'devops',
-    weight: 0.95,
+    weight: 1.3,
     contexts: [
       {
-        organization: 'CI/CD',
-        description: 'GitHub Actions for CI/CD where that is the pipeline.',
+        organization: 'General Motors',
+        year: '2022 — Present',
+        description:
+          'Automated organization-wide container delivery with reusable GitHub Actions that publish images to Azure Container Registry and update GitOps image tags for Argo CD.',
       },
     ],
-    relatedSkills: ['cicd', 'docker'],
+    relatedSkills: ['acr', 'argocd', 'gitops', 'cicd', 'docker'],
   },
   {
     id: 'azdo',
@@ -478,10 +490,10 @@ export const skills: Skill[] = [
         organization: 'General Motors',
         year: '2022 — Present',
         description:
-          'Pipelines that build, test, and ship containerized services instead of a handoff on Friday.',
+          'Automated container delivery with reusable workflows that connect image publishing, GitOps updates, and Kubernetes deployment.',
       },
     ],
-    relatedSkills: ['docker', 'aks', 'azdo', 'gha'],
+    relatedSkills: ['gha', 'acr', 'gitops', 'argocd', 'argorollouts', 'docker', 'azdo'],
   },
   {
     id: 'docker',
@@ -492,10 +504,11 @@ export const skills: Skill[] = [
       {
         organization: 'General Motors',
         year: '2022 — Present',
-        description: 'Containerized services, into ACR, onto AKS.',
+        description:
+          'Worked with containerized services and delivery workflows that publish images to Azure Container Registry.',
       },
     ],
-    relatedSkills: ['aks', 'cicd', 'azdo'],
+    relatedSkills: ['acr', 'kubernetes', 'aks', 'cicd'],
   },
   {
     id: 'jenkins',
@@ -522,10 +535,10 @@ export const skills: Skill[] = [
         organization: 'General Motors',
         year: '2022 — Present',
         description:
-          'Traces, logs, and metrics into Datadog. Synthetic monitors, RUM, and SLO alerts into Slack and ServiceNow.',
+          'Instrumented critical workflows and built metric monitors, SLO alerts, and dashboards to improve application reliability and performance.',
       },
     ],
-    relatedSkills: ['otel', 'grafana', 'synthetics', 'slo', 'webhooks', 'microservices', 'angular'],
+    relatedSkills: ['otel', 'otlp', 'synthetics', 'slo', 'incidentagent'],
   },
   {
     id: 'otel',
@@ -537,10 +550,10 @@ export const skills: Skill[] = [
         organization: 'General Motors',
         year: '2022 — Present',
         description:
-          'OpenTelemetry across .NET and Angular so a request can be followed from the browser into the API.',
+          'Standardized organization-wide observability through a shared OpenTelemetry library with PII masking, span enrichment, and log filtering.',
       },
     ],
-    relatedSkills: ['datadog', 'angular', 'dotnet', 'microservices'],
+    relatedSkills: ['otlp', 'datadog', 'dotnet', 'microservices'],
   },
   {
     id: 'kibana',
@@ -579,10 +592,10 @@ export const skills: Skill[] = [
         role: 'Software engineer',
         year: '2022 — Present',
         description:
-          'Synthetic monitors in Datadog for the customer and dealer apps, alongside RUM.',
+          'Engineered reusable, multi-environment browser and API synthetic monitoring with Playwright, incident paging, detailed logs, and BrowserStack video replays.',
       },
     ],
-    relatedSkills: ['datadog', 'slo', 'webhooks', 'otel'],
+    relatedSkills: ['playwright', 'browserstack', 'datadog', 'slo', 'oncall'],
   },
   {
     id: 'slo',
@@ -594,7 +607,8 @@ export const skills: Skill[] = [
         organization: 'General Motors',
         role: 'Software engineer',
         year: '2022 — Present',
-        description: 'Service level objectives, with SLO alerts into Slack and ServiceNow.',
+        description:
+          'Established service-level objectives, instrumented critical workflows, and implemented metric monitors, SLO alerts, and dashboards.',
       },
     ],
     relatedSkills: ['datadog', 'synthetics', 'webhooks', 'oncall'],
@@ -752,7 +766,7 @@ export const skills: Skill[] = [
   },
   {
     id: 'angular',
-    name: 'Angular 19',
+    name: 'Angular',
     category: 'frontend',
     weight: 1.3,
     contexts: [
@@ -760,7 +774,7 @@ export const skills: Skill[] = [
         organization: 'General Motors',
         year: '2022 — Present',
         description:
-          'Angular 19 on customer and dealer-facing apps, instrumented with OpenTelemetry the same as the APIs.',
+          'Developed Angular frontends for enterprise applications, with TypeScript and RxJS in the framework toolkit.',
       },
     ],
     relatedSkills: ['ts', 'rxjs', 'otel', 'html', 'css', 'aem'],
@@ -904,7 +918,8 @@ export const skills: Skill[] = [
     contexts: [
       {
         organization: 'APIs',
-        description: 'Insomnia as the other HTTP client in the drawer.',
+        description:
+          'Used Insomnia as an HTTP client for exploring and exercising APIs.',
       },
     ],
     relatedSkills: ['postman', 'rest'],
@@ -930,7 +945,8 @@ export const skills: Skill[] = [
     contexts: [
       {
         organization: 'Data',
-        description: 'DBeaver for looking at Postgres and the rest without a guess.',
+        description:
+          'Used DBeaver to inspect relational databases and work with SQL.',
       },
     ],
     relatedSkills: ['postgres', 'mysql', 'sql'],
@@ -958,10 +974,11 @@ export const skills: Skill[] = [
       {
         organization: 'General Motors',
         year: '2022 — Present',
-        description: 'Playwright on the GM tech stack for end-to-end coverage.',
+        description:
+          'Built reusable Playwright browser and API synthetic monitoring across multiple environments, with incident paging, detailed logs, and BrowserStack video replays.',
       },
     ],
-    relatedSkills: ['selenium', 'angular'],
+    relatedSkills: ['synthetics', 'browserstack', 'rest', 'datadog', 'selenium'],
   },
   {
     id: 'agile',
@@ -997,10 +1014,260 @@ export const skills: Skill[] = [
     contexts: [
       {
         organization: 'Methods',
-        description: 'SAFe where the org runs on it.',
+        description:
+          'Worked with SAFe as part of team delivery practices.',
       },
     ],
     relatedSkills: ['agile', 'scrum'],
+  },
+  {
+    id: 'azure',
+    name: 'Azure',
+    category: 'cloud',
+    weight: 1.15,
+    contexts: [
+      {
+        organization: 'General Motors',
+        year: '2022 — Present',
+        description:
+          'Worked across the Azure cloud platform for enterprise applications, container delivery, and distributed systems.',
+      },
+    ],
+    relatedSkills: ['aks', 'containerapps', 'acr', 'servicebus', 'terraform', 'az900'],
+  },
+  {
+    id: 'containerapps',
+    name: 'Container Apps',
+    category: 'cloud',
+    weight: 1.0,
+    contexts: [
+      {
+        organization: 'Technical skills',
+        description:
+          'Azure Container Apps is part of my cloud toolkit for running containerized applications.',
+      },
+    ],
+    relatedSkills: ['azure', 'docker', 'acr', 'aks'],
+  },
+  {
+    id: 'acr',
+    name: 'ACR',
+    category: 'cloud',
+    weight: 1.1,
+    contexts: [
+      {
+        organization: 'General Motors',
+        year: '2022 — Present',
+        description:
+          'Automated image publishing to Azure Container Registry through reusable GitHub Actions, connecting container builds to GitOps delivery.',
+      },
+    ],
+    relatedSkills: ['gha', 'docker', 'argocd', 'gitops', 'aks'],
+  },
+  {
+    id: 'kubernetes',
+    name: 'Kubernetes',
+    category: 'devops',
+    weight: 1.2,
+    contexts: [
+      {
+        organization: 'General Motors',
+        year: '2022 — Present',
+        description:
+          'Introduced progressive delivery on Kubernetes using Argo Rollouts and feature flags to control releases and reduce customer exposure to regressions.',
+      },
+    ],
+    relatedSkills: ['aks', 'argorollouts', 'argocd', 'docker', 'progressivedelivery'],
+  },
+  {
+    id: 'argocd',
+    name: 'Argo CD',
+    category: 'devops',
+    weight: 1.2,
+    contexts: [
+      {
+        organization: 'General Motors',
+        year: '2022 — Present',
+        description:
+          'Automated GitOps image-tag updates through Argo CD as part of organization-wide container delivery.',
+      },
+    ],
+    relatedSkills: ['gitops', 'gha', 'acr', 'kubernetes', 'cicd'],
+  },
+  {
+    id: 'gitops',
+    name: 'GitOps',
+    category: 'devops',
+    weight: 1.1,
+    contexts: [
+      {
+        organization: 'General Motors',
+        year: '2022 — Present',
+        description:
+          'Connected reusable build workflows to GitOps image-tag updates, keeping container delivery aligned with Argo CD.',
+      },
+    ],
+    relatedSkills: ['argocd', 'gha', 'acr', 'git', 'cicd'],
+  },
+  {
+    id: 'argorollouts',
+    name: 'Argo Rollouts',
+    category: 'devops',
+    weight: 1.15,
+    contexts: [
+      {
+        organization: 'General Motors',
+        year: '2022 — Present',
+        description:
+          'Introduced Argo Rollouts with Kubernetes and feature flags for controlled, progressive releases.',
+      },
+    ],
+    relatedSkills: ['kubernetes', 'progressivedelivery', 'featureflags', 'argocd'],
+  },
+  {
+    id: 'progressivedelivery',
+    name: 'Progressive Delivery',
+    category: 'architecture',
+    weight: 1.15,
+    contexts: [
+      {
+        organization: 'General Motors',
+        year: '2022 — Present',
+        description:
+          'Introduced progressive delivery to release changes in a controlled way and reduce customer exposure to deployment regressions.',
+      },
+    ],
+    relatedSkills: ['argorollouts', 'kubernetes', 'featureflags', 'slo'],
+  },
+  {
+    id: 'featureflags',
+    name: 'Feature Flags',
+    category: 'architecture',
+    weight: 1.0,
+    contexts: [
+      {
+        organization: 'General Motors',
+        year: '2022 — Present',
+        description:
+          'Combined feature flags with Kubernetes and Argo Rollouts to control releases and limit exposure to deployment regressions.',
+      },
+    ],
+    relatedSkills: ['progressivedelivery', 'argorollouts', 'appconfig'],
+  },
+  {
+    id: 'eventdriven',
+    name: 'Event-Driven Systems',
+    category: 'architecture',
+    weight: 1.05,
+    contexts: [
+      {
+        organization: 'Technical skills',
+        description:
+          'Event-driven systems are part of my distributed-systems toolkit alongside microservices, REST APIs, and Azure Service Bus.',
+      },
+    ],
+    relatedSkills: ['microservices', 'servicebus', 'rest'],
+  },
+  {
+    id: 'mediatr',
+    name: 'MediatR',
+    category: 'backend',
+    weight: 0.95,
+    contexts: [
+      {
+        organization: 'Technical skills',
+        description:
+          'MediatR is part of my .NET architecture toolkit for structuring application request handling.',
+      },
+    ],
+    relatedSkills: ['dotnet', 'aspnet', 'csharp'],
+  },
+  {
+    id: 'otlp',
+    name: 'OTLP',
+    category: 'observability',
+    weight: 1.15,
+    contexts: [
+      {
+        organization: 'General Motors',
+        year: '2022 — Present',
+        description:
+          'Enabled direct OTLP ingestion as part of the shared OpenTelemetry approach, reducing reliance on telemetry-sidecar infrastructure.',
+      },
+    ],
+    relatedSkills: ['otel', 'datadog', 'microservices'],
+  },
+  {
+    id: 'browserstack',
+    name: 'BrowserStack',
+    category: 'tools',
+    weight: 1.1,
+    contexts: [
+      {
+        organization: 'General Motors',
+        year: '2022 — Present',
+        description:
+          'Integrated BrowserStack video replays into Playwright synthetic monitoring so incident investigations include browser execution evidence alongside detailed logs.',
+      },
+    ],
+    relatedSkills: ['playwright', 'synthetics', 'oncall'],
+  },
+  {
+    id: 'rag',
+    name: 'RAG',
+    category: 'ai',
+    weight: 1.0,
+    contexts: [
+      {
+        organization: 'Technical skills',
+        description:
+          'Retrieval-augmented generation is part of my applied AI toolkit for combining retrieved knowledge with language-model responses.',
+      },
+    ],
+    relatedSkills: ['llm', 'semanticretrieval', 'python'],
+  },
+  {
+    id: 'llm',
+    name: 'LLM Integration',
+    category: 'ai',
+    weight: 1.05,
+    contexts: [
+      {
+        organization: 'Technical skills',
+        description:
+          'LLM integration is part of my applied AI toolkit alongside retrieval-augmented generation and semantic retrieval.',
+      },
+    ],
+    relatedSkills: ['rag', 'semanticretrieval', 'python'],
+  },
+  {
+    id: 'semanticretrieval',
+    name: 'Semantic Retrieval',
+    category: 'ai',
+    weight: 1.0,
+    contexts: [
+      {
+        organization: 'Technical skills',
+        description:
+          'Semantic retrieval is part of my applied AI toolkit for finding relevant knowledge to support retrieval-augmented generation.',
+      },
+    ],
+    relatedSkills: ['rag', 'llm', 'python'],
+  },
+  {
+    id: 'incidentagent',
+    name: 'Incident-Triage Agent',
+    category: 'ai',
+    weight: 1.25,
+    contexts: [
+      {
+        organization: 'General Motors',
+        year: '2022 — Present',
+        description:
+          'Led a winning internal AI hackathon team to build a reusable incident-triage agent that integrated operational telemetry and engineering knowledge.',
+      },
+    ],
+    relatedSkills: ['otel', 'datadog', 'oncall', 'synthetics'],
   },
 ]
 

@@ -2,7 +2,6 @@ import { NavLink } from 'react-router-dom'
 import { Command } from 'lucide-react'
 import { ThemeToggle } from '@/components/theme/ThemeToggle'
 import { Button } from '@/components/ui/button'
-import { profile } from '@/data/profile'
 import { cn } from '@/lib/utils'
 
 const links = [
@@ -38,9 +37,6 @@ export function SiteHeader({ onOpenCommand }: { onOpenCommand: () => void }) {
             </NavLink>
           ))}
         </nav>
-        <p className="hidden font-mono text-[10px] tracking-[0.2em] text-faint uppercase md:block">
-          {profile.location}
-        </p>
         <Button
           type="button"
           size="icon-sm"

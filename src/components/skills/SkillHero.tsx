@@ -30,7 +30,6 @@ export function SkillHero() {
           <img src={headshot} alt="Anoop Makam" width={360} height={450} fetchPriority="high" className="aspect-[4/5] w-full object-cover object-[50%_55%]" />
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-6 pb-6 pt-20 text-white">
             <p className="text-lg font-medium">Software engineer</p>
-            <p className="mt-1 font-mono text-xs text-white/70">General Motors · Austin, TX</p>
           </div>
         </div>
         <div className="portrait-note absolute -bottom-12 left-6 rounded-2xl border border-primary/20 bg-background/90 px-5 py-3 shadow-xl backdrop-blur-xl">
